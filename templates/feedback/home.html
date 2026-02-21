@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="card shadow-sm text-center">
+    <div class="card-body">
+        <h1 class="card-title mb-4">Scan to Provide Feedback</h1>
+        <p class="lead">Use your mobile device to scan the QR code below and access our feedback form.</p>
+        <div class="qr-code-container my-5">
+            <img src="{% static 'images/feedback_qr_code.png' %}" alt="Feedback QR Code" class="img-fluid" style="max-width: 300px;">
+        </div>
+        <p class="text-muted">Alternatively, you can access the form directly:</p>
+        <a href="{% url 'feedback_form' %}" class="btn btn-primary btn-lg mt-2">Go to Feedback Form</a>
+    </div>
+</div>
+{% endblock %}

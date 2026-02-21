@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow-lg">
+    <div class="card-body p-4 p-md-5">
+        <h1 class="card-title text-center mb-4 text-primary">
+            <i class="fas fa-building me-2"></i> Select a Department
+        </h1>
+        <p class="text-center text-muted mb-4">
+            To begin, please choose the department you wish to provide feedback for.
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                {{ form.department }}
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="fas fa-arrow-circle-right me-2"></i> Next
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

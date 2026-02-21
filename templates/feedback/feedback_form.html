@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* Custom styling for rating radio buttons (if question type is 'number') */
+    .rating-label {
+        font-size: 1.2rem;
+        padding: 8px 15px;
+        border: 1px solid #ced4da;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+        color: #495057;
+    }
+    .rating-label:hover {
+        background-color: #e2e6ea;
+        border-color: #dae0e5;
+    }
+    .form-check-input:checked + .rating-label {
+        background-color: #28a745; /* Green */
+        color: white;
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+    }
+    /* Hide default radio input */
+    .form-check-input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+</style>
+
+<div class="card shadow-lg">
+    <div class="card-body p-4 p-md-5">
+        <h1 class="card-title text-center mb-4 text-primary">
+            <i class="fas fa-comment-alt me-2"></i> Feedback for {{ department.name }}
+        </h1>
+        <p class="text-center text-muted mb-4">
+            Please answer the questions below to provide your feedback for {{ department.name }}.
+        </p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            
+            <div class="mb-4">
+                <label for="{{ form.filled_by.id_for_label }}" class="form-label d-block">
+                    <i class="fas fa-user-edit me-2 text-muted"></i> {{ form.filled_by.label }}
+                    {% if form.filled_by.field.required %} <span class="text-danger">*</span>{% endif %}
+                </label>
+                {{ form.filled_by }}
+                {% if form.filled_by.errors %}
+                    <div class="invalid-feedback d-block">
+                        {{ form.filled_by.errors.as_text }}
+                    </div>
+                {% endif %}
+            </div>
+
+            {% for field in form %}
+                {% if field.name != 'filled_by' %}
+                    <div class="mb-4">
+                        <label for="{{ field.id_for_label }}" class="form-label d-block">
+                            {% if field.field.question_id %}
+                                {% comment %} Assuming we can get the question object here if needed, for more info {% endcomment %}
+                                <i class="fas fa-question-circle me-2 text-muted"></i> {{ field.label }}
+                            {% else %}
+                                {{ field.label }}
+                            {% endif %}
+                            {% if field.field.required %} <span class="text-danger">*</span>{% endif %}
+                        </label>
+                        
+                        {% if field.field.widget.input_type == 'radio' %}
+                            <div class="d-flex flex-wrap justify-content-around gap-2">
+                                {% for radio in field %}
+                                    <div class="form-check form-check-inline m-0">
+                                        {{ radio.tag }}
+                                        <label class="rating-label" for="{{ radio.id_for_label }}">
+                                            {{ radio.choice_label }}
+                                        </label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            {{ field }}
+                        {% endif %}
+
+                        {% if field.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ field.errors.as_text }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="fas fa-paper-plane me-2"></i> Submit Feedback
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
